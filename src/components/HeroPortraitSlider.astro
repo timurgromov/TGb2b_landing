@@ -16,6 +16,10 @@ const slides = [
 const imageSizes = '(max-width: 768px) calc(100vw - 36px), (max-width: 1180px) 50vw, min(45vw, 600px)';
 const assetUrl = (slide, width, format) =>
   `/assets/hero/slider/hero-${slide.id}-${width}.${format}${slide.version ? `?v=${slide.version}` : ''}`;
+const responsiveSources = (slide, format, active) => ({
+  [active ? 'srcset' : 'data-srcset']:
+    `${assetUrl(slide, 640, format)} 640w, ${assetUrl(slide, 1024, format)} 1024w`,
+});
 ---
 
 <figure
@@ -34,20 +38,21 @@ const assetUrl = (slide, width, format) =>
     >
       <source
         type="image/avif"
-        srcset={`${assetUrl(slide, 640, 'avif')} 640w, ${assetUrl(slide, 1024, 'avif')} 1024w`}
+        {...responsiveSources(slide, 'avif', index === 0)}
         sizes={imageSizes}
       />
       <source
         type="image/webp"
-        srcset={`${assetUrl(slide, 640, 'webp')} 640w, ${assetUrl(slide, 1024, 'webp')} 1024w`}
+        {...responsiveSources(slide, 'webp', index === 0)}
         sizes={imageSizes}
       />
       <img
-        src={assetUrl(slide, 1024, 'webp')}
+        src={index === 0 ? assetUrl(slide, 1024, 'webp') : undefined}
+        data-src={index > 0 ? assetUrl(slide, 1024, 'webp') : undefined}
         alt=""
         width="1024"
         height="1024"
-        loading={index === 0 ? 'eager' : 'lazy'}
+        loading="eager"
         decoding="async"
         fetchpriority={index === 0 ? 'high' : 'low'}
         data-slide-label={slide.label}
@@ -60,16 +65,36 @@ const assetUrl = (slide, width, format) =>
   const initializeHeroSlider = (slider) => {
     if (!(slider instanceof HTMLElement) || slider.dataset.heroSliderReady === 'true') return;
 
-    const slides = Array.from(slider.querySelectorAll('[data-hero-slide]'));
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>('[data-hero-slide]'));
     if (slides.length < 2) return;
 
     slider.dataset.heroSliderReady = 'true';
     const firstDuration = Number(slider.dataset.firstDuration) || 4500;
     const slideDuration = Number(slider.dataset.slideDuration) || 4000;
     let currentIndex = 0;
-    let timer;
+    let nextIndex = 1;
+    let timer: number | undefined;
 
-    const show = (index) => {
+    const prepareSlide = async (slide: HTMLElement) => {
+      const image = slide.querySelector('img');
+      if (!image) return false;
+
+      if (!image.hasAttribute('src') && image.dataset.src) {
+        for (const source of slide.querySelectorAll('source')) {
+          if (source.dataset.srcset) source.srcset = source.dataset.srcset;
+        }
+        image.src = image.dataset.src;
+      }
+
+      try {
+        await image.decode();
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    const show = (index: number) => {
       currentIndex = index;
       slides.forEach((slide, slideIndex) => {
         slide.classList.toggle('is-active', slideIndex === index);
@@ -86,10 +111,16 @@ const assetUrl = (slide, width, format) =>
       stop();
       if (document.hidden) return;
       const delay = currentIndex === 0 ? firstDuration : slideDuration;
-      timer = window.setTimeout(() => {
-        show((currentIndex + 1) % slides.length);
+      const scheduledTimer = window.setTimeout(async () => {
+        const index = nextIndex;
+        const ready = await prepareSlide(slides[index]);
+        if (timer !== scheduledTimer) return;
+
+        if (ready) show(index);
+        nextIndex = (index + 1) % slides.length;
         schedule();
       }, delay);
+      timer = scheduledTimer;
     };
 
     const requestedSlide = new URLSearchParams(window.location.search).get('hero-slide');
@@ -97,12 +128,19 @@ const assetUrl = (slide, width, format) =>
       ? slides.findIndex((slide) => slide.dataset.slideId === requestedSlide)
       : -1;
 
-    show(requestedIndex >= 0 ? requestedIndex : 0);
+    show(0);
 
-    if (requestedIndex < 0) {
-      schedule();
-      document.addEventListener('visibilitychange', schedule);
+    if (requestedIndex >= 0) {
+      if (requestedIndex > 0) {
+        void prepareSlide(slides[requestedIndex]).then((ready) => {
+          if (ready) show(requestedIndex);
+        });
+      }
+      return;
     }
+
+    schedule();
+    document.addEventListener('visibilitychange', schedule);
   };
 
   document.querySelectorAll('[data-hero-slider]').forEach(initializeHeroSlider);

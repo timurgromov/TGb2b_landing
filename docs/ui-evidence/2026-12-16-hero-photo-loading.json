@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "change_id": "2026-12-16-hero-photo-loading",
+  "change_kind": "hero-slider",
+  "status": "passed",
+  "requested_visible_change": "Сократить загрузку при открытии и сохранить отображение карусели и формы.",
+  "expected_visible_delta": "Видимый первый портрет появляется при единственном активированном изображении. Следующий появляется после загрузки и декодирования.",
+  "attempt_number": 1,
+  "checked_after_last_edit": true,
+  "candidate_diff_sha256": "071b80c70aab28cbec85266e33f55ce8dbc22e7bd34c10024778237b1cefd551",
+  "served_candidate": {
+    "url": "http://127.0.0.1:4617/novogodniy-korporativ/",
+    "source_ref": "068ddb6 + staged candidate",
+    "fresh_reload": true
+  },
+  "target": {
+    "surface": "/novogodniy-korporativ/",
+    "state": "Чистая загрузка публичной страницы, без ввода данных.",
+    "selector_or_slide_id": "01-smile → 02-microphone",
+    "action": "Фиксация первого кадра через ?hero-slide=01-smile, затем свежее открытие обычного URL и ожидание автоперехода."
+  },
+  "must_remain_unchanged": [
+    "Кадрирование и размеры первого портрета",
+    "Порядок кадров",
+    "Кнопка и форма обратного звонка"
+  ],
+  "required_viewports": [
+    "390x844",
+    "1280x900"
+  ],
+  "observations": [
+    {
+      "viewport": "390x844",
+      "viewport_source": "Codex browser override and DOM inner size 390x844",
+      "before_signature": "active=01-smile; visible avif-640; box=354x354; crop=50% 50%; five image sources present at startup",
+      "after_signature": "active=01-smile; visible avif-1024; box=354x354; crop=50% 50%; one activated source at startup; 02-microphone decoded on first auto-transition",
+      "observed_visible_result": "Первый портрет виден, следующий отрисовался после загрузки. Кнопка заявки открыла форму на 390x844.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    },
+    {
+      "viewport": "1280x900",
+      "viewport_source": "Codex browser override and DOM inner size 1280x900",
+      "before_signature": "active=01-smile; visible avif-640; box=488x488; crop=50% 50%; five image sources present at startup",
+      "after_signature": "active=01-smile; visible avif-640; box=488x488; crop=50% 50%; one activated source at startup; 02-microphone decoded on first auto-transition",
+      "observed_visible_result": "Первый портрет виден, следующий отрисовался после загрузки. Кнопка заявки открыла форму на 390x844.",
+      "delta_visible": true,
+      "target_visible": true,
+      "preserved_invariants_passed": true,
+      "console_errors": []
+    }
+  ],
+  "comparison_review": {
+    "variants_shown": 0,
+    "selected_variant": "",
+    "owner_approval_reference": ""
+  }
+}
