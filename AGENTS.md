@@ -34,6 +34,11 @@ Root `AGENTS.md` хранит policy/router; scoped `AGENTS.md` — только
 `ruslan-project-workflows:watch` или `~/.codex/skills/watch/SKILL.md`.
 Для других задач используй справочник Tamplates `docs/TOOL_REFERENCE.md`.
 
+Watch 1.1.0. Все видео и каждый экспорт после правок проверяй через Video Understanding
+со звуком. Укажи пробелы. Одна вкладка задания. Сверяй число и ID до и после
+открытий и переходов. При избытке или неизвестном числе остановись. После зависания
+или сигнала о памяти продолжай лишь по просьбе пользователя.
+
 Task ledger v1.0: root `TASKS.md` — единственный canonical active backlog.
 Запрос добавить/обновить задачи означает reconcile всего файла, не append:
 сверь repo, current state и worklog; подтверждённо выполненное убери из active,
