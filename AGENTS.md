@@ -98,3 +98,5 @@ exact pushed commit, successful deploy и fresh live-check изменённог�
 Для любой задачи, которая создаёт, изменяет, тестирует или ревьюит Telegram/MAX bot, channel, group, deep link, Mini App, WebApp, messenger CTA или support/admin flow, обязательно используй global skill `ruslan-project-workflows:telegram-surface-verify`; если personal plugin недоступен, используй локальный fallback `skills/telegram-surface-verify/SKILL.md`.
 
 Не считай messenger UX/flow проверенным без живой авторизованной сессии и реального прохождения пользовательских шагов. Если доступа к Telegram/MAX нет, назови это конкретным blocker и не заявляй, что flow проверен.
+
+Release retention v1.0: exact release SHA/tag в GitHub; Mac/VPS — текущая + 1 предыдущая проверенная версия. После live-check и проверки GitHub автоматически чисти старые release artifacts. БД/uploads/secrets — проверенные off-host backups вне GitHub.
