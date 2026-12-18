@@ -99,4 +99,4 @@ exact pushed commit, successful deploy и fresh live-check изменённог�
 
 Не считай messenger UX/flow проверенным без живой авторизованной сессии и реального прохождения пользовательских шагов. Если доступа к Telegram/MAX нет, назови это конкретным blocker и не заявляй, что flow проверен.
 
-Release retention v1.0: exact release SHA/tag в GitHub; Mac/VPS — текущая + 1 предыдущая проверенная версия. После live-check и проверки GitHub автоматически чисти старые release artifacts. БД/uploads/secrets — проверенные off-host backups вне GitHub.
+Release retention v1.1: GitHub exact SHA/tag; Mac/VPS — live + 1 verified rollback. После live-check и GitHub-проверки автоматически чисти старые release artifacts. БД — 1 local backup; encrypted off-host 7 daily/4 weekly для БД/uploads/secrets вне GitHub; restore-check.
