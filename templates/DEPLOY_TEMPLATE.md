@@ -1,6 +1,6 @@
 # Smart VPS Deploy Preset
 
-Version: 1.1.0
+Version: 1.2.0
 Source: `Tamplates/DEPLOY_TEMPLATE.md`
 
 Переносимый пресет для небольших web-проектов на VPS. Цель: ускорить частые deploy без перехода к ручному копированию файлов и без состояния "на сервере непонятно что".
@@ -20,11 +20,11 @@ Source: `Tamplates/DEPLOY_TEMPLATE.md`
 * Docker volumes не чистятся автоматом: там обычно база, Redis, uploads или очереди.
 * Любой deploy заканчивается health checks и печатает `df -h /` + `docker system df`.
 
-## Release retention v1.0
+## Release retention v1.1
 
 - Каждый проверенный релиз: точный commit доступен в отдельном GitHub-репозитории, закреплён immutable release tag; если сборку нельзя повторить из кода, опубликуй проверенный артефакт в private GitHub Release/registry с checksum. Убедись в доступности перед очисткой.
 - На каждом Mac/VPS и для каждой независимо развёртываемой поверхности: работающая версия и максимум один предыдущий проверенный rollback (архив/каталог/образ). Удаляй только старые project-owned воспроизводимые release artifacts после успешных проверок нового релиза, под штатным deploy lock. Защити current symlink, используемые всеми контейнерами mounts/images и точный last-good rollback; сохраняй неизвестные и незапушенные данные до проверки. Dry-run, список удалённого и измерение свободного места обязательны при первой очистке. Без global Docker prune и удаления volumes.
-- БД, уникальные uploads, credentials/config и state: локально держи только одну актуальную проверенную recovery-копию после подтверждения независимой приватной off-host копии и способа восстановления. Off-host retention согласуй с RPO проекта; никогда не публикуй эти данные в GitHub. Если независимая копия или restore не подтверждены, сначала обеспечь их, затем ротируй.
+- БД, уникальные uploads, credentials/config и state: 1 свежая проверенная копия БД на VPS, encrypted off-host snapshots — 7 daily/4 weekly; ключ восстановления храни отдельно от VPS. Никогда не загружай эти данные в GitHub. Для резервирования, проверки restore и автоматической ротации используй `templates/backup/README.md`. Уникальные uploads резервируй дедуплицированными версионируемыми snapshots. Если проверенный off-host restore отсутствует, сохрани старые локальные дампы до его подтверждения.
 - В реальном deploy script/backup job выставь лимит, выполняй ротацию автоматически после успешной проверки; правило в AGENTS.md само по себе не меняет таймер или скрипт. При следующем handoff укажи local/VPS/GitHub, retained IDs, bytes reclaimed и оставшиеся блокеры.
 
 ## Modes
