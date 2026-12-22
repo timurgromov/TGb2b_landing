@@ -27,11 +27,10 @@ incident; после разделения понижай до `Высокого`
 Version: 0.1.5
 
 <!-- ponytail:start -->
-Ponytail 1.1.0. Code/bugs: `ponytail`; hard bugs: `diagnosing-bugs`;
-review/audit: `ponytail-review`/`ponytail-audit`; domain/design:
-`domain-modeling`/`codebase-design`; session retro: `retro`; explicit `$autopilot` for large builds.
-Use `ruslan-project-workflows:<skill>` or `~/.codex/skills/<skill>/SKILL.md`.
-Follow project checks, `TASKS.md` and release rules.
+Ponytail 1.2.0 route. Code: `ponytail`; hard bug: `diagnosing-bugs`;
+review/audit: `ponytail-review`/`ponytail-audit`; domain/design: `domain-modeling`/`codebase-design`.
+Large/unclear: `task-architect`; context waste: `context-audit`; retro: `retro`; explicit `$autopilot`.
+`ruslan-project-workflows:<skill>` or `~/.codex/skills/<skill>/SKILL.md`. Project checks, `TASKS.md`, release rules.
 <!-- ponytail:end -->
 
 Root `AGENTS.md` хранит policy/router; scoped `AGENTS.md` — только domain rules.
