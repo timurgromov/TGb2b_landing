@@ -50,12 +50,13 @@ dependency с acceptance criteria. Не создавай `TASKS-*`, `TASKS_*`, `
 `BACKLOG`, `ROADMAP` или phase-plan без явного запроса owner; одобренный
 отдельный план свяжи из `TASKS.md`.
 
-UI route v1.6: интервью до макетов, модель этапа. `product-design-ux`/`marketing-launch` → контент/карта страниц, SEO → `design-atlas`.
-15–25 refs → 6–8, журнал, 6+ отрисованных направлений, ссылки. Жди выбора/явной делегации.
-Motion → `frontend-design`, admin/CRM/dashboard — `ui-ux-pro-max`.
-21st, `aiGenerationEnabled` → `21st-ai`, generated HTML — draft.
-`web-interface-guidelines` `frontend-responsive-layout-audit` `responsive-qa-gate` `web-ui-verify` `ui-change-proof`.
-Lead/event → live.
+UI route v1.7: интервью до макетов, модель. product-design-ux/marketing-launch → контент/карта страниц, SEO → design-atlas.
+MotionSites: find & send 3–5 links + uses in chat before mockups/code even if delegated.
+15–25→6–8, log, 6+ отрисованных направлений, ссылки. Жди выбора/явной делегации.
+Motion→frontend-design, admin/CRM/dashboard→ui-ux-pro-max.
+21st aiGenerationEnabled→21st-ai, generated HTML draft.
+web-interface-guidelines frontend-responsive-layout-audit responsive-qa-gate web-ui-verify ui-change-proof.
+Lead/event→live.
 
 Browser lifecycle v1.1: research делай через filesystem/task tools/web-search.
 Для UI QA сначала используй открытый встроенный browser Codex; отдельный browser — один
