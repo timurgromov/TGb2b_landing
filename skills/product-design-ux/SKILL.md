@@ -1,16 +1,22 @@
 ---
 name: product-design-ux
-description: Use when designing or improving UX, visual direction, landing pages, funnels, Telegram Mini Apps, onboarding flows, dashboards, SaaS/admin tools, conversion pages, mobile-first interfaces, or before major frontend implementation.
+description: Interview the owner for a new website, landing page, redesign or continuation. Use when designing or improving UX, visual direction, landing pages, funnels, Telegram Mini Apps, onboarding flows, dashboards, SaaS/admin tools, conversion pages, mobile-first interfaces, or before major frontend implementation.
 ---
 
 # Product Design UX
 
-Version: 1.6.0
+Version: 1.7.0
 
 Use this skill before meaningful UI/frontend work, not only after implementation.
 
 See [Website design contour](../design-atlas/references/website-design-contour.md).
 This skill owns the brief, page/content structure and UX contract: job, user, success event and primary action. It hands a common content brief to design-atlas.
+
+## Website interview first
+
+Before design, generation or implementation, follow the [site interview](../design-atlas/references/site-interview.md).
+If this is a standalone copy, use ruslan-project-workflows:design-atlas or ~/.agents/skills/design-atlas/references/site-interview.md.
+Review known decisions first. Ask the owner only what changes the brief, offer reference discovery, recommend a model per stage and wait for unresolved answers. Confirm the summary or record explicit delegation before starting visual work. Resume an accepted brief at the next open choice. Skip the full interview for a precise fix.
 
 ## Workflow
 
