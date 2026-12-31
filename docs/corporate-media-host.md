@@ -17,6 +17,12 @@ wedding site owns `scripts/deploy-wedding-media-aeza.sh`, which controls
 the list served by the shared Aeza media container. Check public HTTPS
 byte ranges and real browser playback before changing delivery URLs.
 
+The four corporate routes use `public/video-failover.js` to try
+`https://calcul.timurgromov.ru/site-media/<file>.mp4` after an Aeza
+error or eight seconds without playback. The main website owns the
+Cloud.ru media runbook and container provisioning. Keep the two copies
+of the client script identical.
+
 ## Delivery-size exception
 
 The current case videos are large delivery files (approximately `274M`, `94M`, `20M` and `17M`; `404M` together on disk). They begin only after an explicit user click and are served with byte ranges, so the page does not preload them. Keep them as the approved migration copies for now; before replacing or adding a new video, produce a 1080p/30fps delivery derivative and review its visual quality rather than uploading a camera master unchanged.
