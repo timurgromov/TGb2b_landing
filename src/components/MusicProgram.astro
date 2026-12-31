@@ -1,4 +1,6 @@
 ---
+import { musicShowreelUrl } from "../data/corporate";
+
 interface Props {
   seasonal?: boolean;
 }
@@ -21,7 +23,7 @@ const { seasonal = false } = Astro.props;
         </div>
         <div
           class="music-program__showreel"
-          data-music-showreel="https://media.213-176-94-245.sslip.io/corporate-ground/live-music-showreel.mp4"
+          data-music-showreel={musicShowreelUrl}
           data-music-showreel-title="Шоу-рил музыкального состава"
         >
           <div class="music-program__media">

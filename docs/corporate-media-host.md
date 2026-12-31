@@ -2,32 +2,20 @@
 
 ## Active delivery
 
-- Provider: Aeza;
-- service: `#1847209`, `open-blue`;
-- IP: `213.176.94.245`;
-- SSH user: `root`;
-- public media base: `https://media.213-176-94-245.sslip.io`;
-- corporate directory: `/srv/tg26-media-backup/public/corporate-ground/`;
-- public corporate URL shape: `https://media.213-176-94-245.sslip.io/corporate-ground/<file>.mp4`.
+- Provider: Aeza, primary VPS `outstanding-blue` (`89.22.227.133`).
+- Public URL: `https://media.89-22-227-133.sslip.io:8443/<file>.mp4`.
+- Origin directory: `/srv/tg26-video/public/`. The isolated HTTPS container
+  serves the approved files from `/srv/tg26-wedding-media-https/public/`.
+- Corporate case videos: `timur-on-stage.mp4`, `manner-of-communication.mp4`,
+  `improvisation.mp4` and `guest-interaction.mp4`. Jubilee uses the same files.
+- Music showreel: `live-music-showreel.mp4`, also used on wedding and Jubilee pages.
 
-The directory is a subdirectory of the existing `tg26-media-backup` static media container. It is separate from the wedding media files but is served by the same HTTPS host and supports byte-range playback.
-
-## Access rule
-
-The canonical local access handoff for this exact VPS is `../PastLife AI/.local/AEZA_DEPLOY_SECRETS.md` relative to workspace `1. Проекты WibeCoding`. It holds the active root password for `213.176.94.245`; consume it programmatically only for the required SSH/SCP command and never print, commit, paste or copy its value into repository files, shell history or chat.
-
-Do not start from the Aeza browser account or declare an access blocker merely because no matching SSH key is visible. `~/.ssh/tg26_media_vps_ed25519` belongs to another historical host and is not valid for `open-blue`.
-
-## Current corporate files
-
-- `timur-on-stage.mp4`;
-- `manner-of-communication.mp4`;
-- `improvisation.mp4`;
-- `guest-interaction.mp4`.
-
-These files are delivery copies downloaded from the previous Boomstream URLs. They are not committed into the landing repository. Any new file must be uploaded outside the repository, checked with a public HTTPS range request, then referenced from the shared `videos` data so `/` and `/novogodniy-korporativ/` remain identical.
-
-The live-music package also uses `live-music-showreel.mp4` from this directory. It is a 720p/25fps H.264/AAC delivery derivative of the owner-supplied source; the source itself is not published or committed. The 3:45 click-to-play showreel is a documented delivery-size exception at about 38 MiB: it has `faststart`, byte-range support and no transfer until the visitor presses Play over the existing poster.
+The previous VPS `open-blue` (Aeza service `#1847209`) changed its IPv4
+from `213.176.94.245` to `83.141.83.126`. Existing copies were recovered
+over SSH with its previous pinned host key and verified by SHA-256. The
+wedding site owns `scripts/deploy-wedding-media-aeza.sh`, which controls
+the list served by the shared Aeza media container. Check public HTTPS
+byte ranges and real browser playback before changing delivery URLs.
 
 ## Delivery-size exception
 

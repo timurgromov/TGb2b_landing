@@ -55,21 +55,24 @@ export const newYearHero = {
   ],
 };
 
+const videoMediaBaseUrl = "https://media.89-22-227-133.sslip.io:8443";
+export const musicShowreelUrl = `${videoMediaBaseUrl}/live-music-showreel.mp4`;
+
 export const videos = [
   {
-    video: 'https://media.213-176-94-245.sslip.io/corporate-ground/timur-on-stage.mp4',
+    video: `${videoMediaBaseUrl}/timur-on-stage.mp4`,
     cover: '/assets/photos/cover1.webp'
   },
   {
-    video: 'https://media.213-176-94-245.sslip.io/corporate-ground/manner-of-communication.mp4',
+    video: `${videoMediaBaseUrl}/manner-of-communication.mp4`,
     cover: '/assets/photos/cover2.webp'
   },
   {
-    video: 'https://media.213-176-94-245.sslip.io/corporate-ground/improvisation.mp4',
+    video: `${videoMediaBaseUrl}/improvisation.mp4`,
     cover: '/assets/photos/cover3.webp'
   },
   {
-    video: 'https://media.213-176-94-245.sslip.io/corporate-ground/guest-interaction.mp4',
+    video: `${videoMediaBaseUrl}/guest-interaction.mp4`,
     cover: '/assets/photos/cover4.webp'
   }
 ];
