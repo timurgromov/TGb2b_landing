@@ -2,9 +2,10 @@
 
 ## Active delivery
 
-- Provider: Aeza, primary VPS `outstanding-blue` (`89.22.227.133`).
-- Public URL: `https://media.89-22-227-133.sslip.io:8443/<file>.mp4`.
-- Origin directory: `/srv/tg26-video/public/`. The isolated HTTPS container
+- Primary: `https://calcul.timurgromov.ru/site-media/<file>.mp4` (Cloud.ru).
+- Backup: Aeza VPS `outstanding-blue` (`89.22.227.133`).
+- Backup URL: `https://media.89-22-227-133.sslip.io:8443/<file>.mp4`.
+- Aeza directory: `/srv/tg26-video/public/`. The isolated HTTPS container
   serves the approved files from `/srv/tg26-wedding-media-https/public/`.
 - Corporate case videos: `timur-on-stage.mp4`, `manner-of-communication.mp4`,
   `improvisation.mp4` and `guest-interaction.mp4`. Jubilee uses the same files.
@@ -18,8 +19,9 @@ the list served by the shared Aeza media container. Check public HTTPS
 byte ranges and real browser playback before changing delivery URLs.
 
 The four corporate routes use `public/video-failover.js` to try
-`https://calcul.timurgromov.ru/site-media/<file>.mp4` after an Aeza
-error or eight seconds without playback. The main website owns the
+`https://media.89-22-227-133.sslip.io:8443/<file>.mp4` after a Cloud.ru
+error or 1.8 seconds without playback. On a stall, keep Cloud.ru active
+until Aeza returns MP4 metadata. Cancel the probe if Cloud.ru resumes. The main website owns the
 Cloud.ru media runbook and container provisioning. Keep the two copies
 of the client script identical.
 

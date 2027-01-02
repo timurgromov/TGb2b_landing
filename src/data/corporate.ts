@@ -55,7 +55,7 @@ export const newYearHero = {
   ],
 };
 
-const videoMediaBaseUrl = "https://media.89-22-227-133.sslip.io:8443";
+const videoMediaBaseUrl = "https://calcul.timurgromov.ru/site-media";
 export const musicShowreelUrl = `${videoMediaBaseUrl}/live-music-showreel.mp4`;
 
 export const videos = [

@@ -1,8 +1,9 @@
 (() => {
-  const primaryOrigin = 'https://media.89-22-227-133.sslip.io:8443';
-  const backupBase = 'https://calcul.timurgromov.ru/site-media/';
-  const stallTimeoutMs = 8000;
+  const primaryBase = 'https://calcul.timurgromov.ru/site-media/';
+  const backupBase = 'https://media.89-22-227-133.sslip.io:8443/';
+  const stallTimeoutMs = 1800;
   const timers = new WeakMap();
+  const probes = new WeakMap();
   const playRequested = new WeakSet();
 
   function backupFor(video) {
@@ -10,13 +11,40 @@
       video.querySelector('source[src]')?.getAttribute('src');
     if (!source) return null;
     const url = new URL(source, document.baseURI);
-    if (url.origin !== primaryOrigin || !/^\/[\w.-]+\.mp4$/.test(url.pathname)) return null;
-    return backupBase + url.pathname.slice(1);
+    if (!url.href.startsWith(primaryBase)) return null;
+    const file = url.href.slice(primaryBase.length);
+    return /^[\w.-]+\.mp4$/.test(file) ? backupBase + file : null;
   }
 
   function cancel(video) {
     clearTimeout(timers.get(video));
     timers.delete(video);
+    const probe = probes.get(video);
+    if (!probe) return;
+    probes.delete(video);
+    probe.onloadedmetadata = probe.onerror = null;
+    probe.removeAttribute('src');
+    probe.load();
+  }
+
+  // Keep the primary request alive if the backup is also slow or unreachable.
+  function checkBackup(video) {
+    const backup = backupFor(video);
+    if (!backup || video.paused || !video.isConnected) return;
+    const probe = document.createElement('video');
+    probes.set(video, probe);
+    probe.preload = 'metadata';
+    probe.muted = true;
+    probe.playsInline = true;
+    probe.onloadedmetadata = () => {
+      if (!video.paused && video.isConnected && backupFor(video) === backup) {
+        switchToBackup(video);
+      } else {
+        cancel(video);
+      }
+    };
+    probe.onerror = () => cancel(video);
+    probe.src = backup;
   }
 
   function switchToBackup(video) {
@@ -31,7 +59,7 @@
         if (video.currentSrc === backup && position < video.duration) video.currentTime = position;
       }, { once: true });
     }
-    video.dataset.mediaFallbackFor = primaryOrigin + '/' + backup.slice(backupBase.length);
+    video.dataset.mediaFallbackFor = primaryBase + backup.slice(backupBase.length);
     video.dataset.mediaFallbackUrl = backup;
     video.src = backup;
     if (resume) video.play().catch(() => { /* Keep the native Play control available. */ });
@@ -42,12 +70,12 @@
     const video = event.target;
     if (!(video instanceof HTMLVideoElement)) return;
     if (event.type === 'play') playRequested.add(video);
-    if (video.paused || !backupFor(video) || timers.has(video)) return;
+    if (video.paused || !backupFor(video) || timers.has(video) || probes.has(video)) return;
     if (event.type === 'stalled' && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return;
 
     timers.set(video, setTimeout(() => {
       timers.delete(video);
-      if (!video.paused) switchToBackup(video);
+      checkBackup(video);
     }, stallTimeoutMs));
   }
 
